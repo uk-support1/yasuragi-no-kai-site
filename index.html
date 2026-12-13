@@ -1780,6 +1780,16 @@ main { min-height: 60vh; }
       <p class="section-subtitle">新着情報・定例会のご案内</p>
       <div class="news-list mb-24">
         <!-- ★ 新しいお知らせはここに追加 ★ -->
+        <div class="news-item" onclick="showReportAndOpenTeireikai202612()" style="cursor:pointer; align-items:flex-start; gap:14px;">
+          <img src="images/report/teireikai2026_12/thumb_square.jpg" alt="12月定例会で話し合う様子" style="width:100px; height:100px; object-fit:cover; border-radius:6px; flex-shrink:0;">
+          <div>
+            <div class="news-date">2026.12.13</div>
+            <div class="news-title">
+              <span class="news-badge" style="background:var(--green-dark); color:#fff; border-radius:4px; padding:1px 7px; font-size:0.75rem; font-weight:700; margin-right:6px;">活動報告</span>
+              12月定例会で、グループホームの勉強会（続編）を行いました<span style="color:var(--green-dark); font-size:0.85rem; margin-left:8px;">→ 活動報告へ</span>
+            </div>
+          </div>
+        </div>
         <div class="news-item" onclick="showReportAndOpenKenmin2026()" style="cursor:pointer; align-items:flex-start; gap:14px;">
           <img src="images/report/kenmin2026/thumb_square.jpg" alt="みんな幸せ・共生社会 県民のつどいのチラシ" style="width:100px; height:100px; object-fit:cover; border-radius:6px; flex-shrink:0;">
           <div>
@@ -2273,6 +2283,29 @@ main { min-height: 60vh; }
     <p class="section-subtitle">定例会・イベント・重要なご連絡などをお伝えします</p>
 
     <!-- ★ お知らせ追加はここに貼り付けるだけです ★ -->
+
+    <!-- 2026年12月13日：12月定例会 グループホーム勉強会（続編） -->
+    <div class="news-page-item" id="news-2026-12-teireikai">
+      <div class="news-header" onclick="toggleNews(this)">
+        <div>
+          <div class="meta">
+            <span class="date">2026年12月13日</span>
+            <span class="news-badge" style="background:var(--green-dark); color:#fff; border-radius:4px; padding:1px 7px; font-size:0.75rem; font-weight:700;">活動報告</span>
+          </div>
+          <h3>✅ 12月定例会で、グループホームの勉強会（続編）を行いました</h3>
+        </div>
+        <span class="news-toggle-icon">▲</span>
+      </div>
+      <div class="news-detail">
+        <div class="news-section">
+          <p>12月13日（日）の定例会で、11月のグループホーム勉強会の続編を行いました。近くのホームとひと月のお金の目安を確認し、「どんなホームがいいか」を話し合いました。病院に近いところ、個室、日中も職員がいるところが良いといった声や、利用の経験がある方からのお話もうかがいました。今後は訪問看護についても学んでいきたいと考えています。</p>
+        </div>
+
+        <div class="news-detail-box" style="text-align:center;">
+          <a href="#" onclick="showReportAndOpenTeireikai202612(); return false;" style="display:inline-block; padding:10px 22px; background:var(--green-dark); color:#fff; border-radius:20px; font-size:0.9rem; font-weight:700; text-decoration:none;">📖 当日の様子・みなさんの声はこちら</a>
+        </div>
+      </div>
+    </div>
 
     <!-- 2026年12月5日：みんな幸せ・共生社会 県民のつどい 参加報告 -->
     <div class="news-page-item" id="news-2026-12-kenmin">
@@ -3444,6 +3477,9 @@ function toggleReport(headerEl) {
 }
 
 // 活動報告ページへ遷移し、第2回勉強会記事を開く
+function showReportAndOpenTeireikai202612() {
+  showReportAndOpenStudy2(['グループホームの勉強会（続編）']);
+}
 function showReportAndOpenKenmin2026() {
   showReportAndOpenStudy2(['県民のつどい']);
 }
