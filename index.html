@@ -1780,6 +1780,15 @@ main { min-height: 60vh; }
       <p class="section-subtitle">新着情報・定例会のご案内</p>
       <div class="news-list mb-24">
         <!-- ★ 新しいお知らせはここに追加 ★ -->
+        <div class="news-item" onclick="showNewsAndOpen('news-2027-01-shinnenkai')" style="cursor:pointer;">
+          <div>
+            <div class="news-date">2026.12.21</div>
+            <div class="news-title">
+              <span class="news-badge" style="background:var(--green-light); color:var(--green-dark); border-radius:4px; padding:1px 7px; font-size:0.75rem; font-weight:700; margin-right:6px;">お知らせ</span>
+              1月例会は新年会です（1月15日・寿司割烹 堀天）／グループホームの見学もあります<span style="color:var(--green-dark); font-size:0.85rem; margin-left:8px;">→ くわしく</span>
+            </div>
+          </div>
+        </div>
         <div class="news-item" onclick="showReportAndOpenTeireikai202612()" style="cursor:pointer; align-items:flex-start; gap:14px;">
           <img src="images/report/teireikai2026_12/thumb_square.jpg" alt="12月定例会で話し合う様子" style="width:100px; height:100px; object-fit:cover; border-radius:6px; flex-shrink:0;">
           <div>
@@ -1906,7 +1915,7 @@ main { min-height: 60vh; }
       <p>
         「やすらぎの会」は、新座市内に在住・在勤する精神障害のある方の家族が中心となって運営している家族会です。<br>
         定例会・学習会・交流会などを通じて、家族同士が情報を共有し、支え合っています。<br>
-        新座市の障害福祉施策とも連携し、地域の精神保健福祉の向上に取り組んでいます。
+        新座市の障がい福祉施策とも連携し、地域の精神保健福祉の向上に取り組んでいます。
       </p>
       <div style="margin-top:16px;">
         <a href="#" class="btn btn-primary" style="font-size:0.9rem; padding:10px 20px;" onclick="showPage('about'); return false;">くわしく見る →</a>
@@ -1996,7 +2005,7 @@ main { min-height: 60vh; }
           <div class="act-icon">🤝</div>
           <div>
             <h3>行政・支援機関との連携</h3>
-            <p>新座市障害福祉課・社会福祉協議会などと連携し、地域の精神保健福祉の充実に向けて意見交換を行っています。</p>
+            <p>新座市障がい者福祉課・新座市社会福祉協議会などと連携し、地域の精神保健福祉の充実に向けて意見交換を行っています。</p>
           </div>
         </div>
         <div class="activity-card">
@@ -2016,8 +2025,7 @@ main { min-height: 60vh; }
       <div style="margin-top:20px; padding-top:20px; border-top:1px solid var(--green-light);">
         <h3 style="font-size:1rem; margin-bottom:8px;">📞 家族電話相談のご案内</h3>
         <p style="font-size:0.9rem; color:var(--gray-text); margin-bottom:14px;">
-          ※ やすらぎの会・家族相談は都合により、しばらくの間、休ませていただきますのでご了承ください。<br>
-          　埼家連の「心をつなぐ家族電話相談」をご利用ください。
+          埼家連の「心をつなぐ家族電話相談」をご利用ください。
         </p>
         <div class="green-box" style="text-align:left;">
           <p style="font-weight:700; color:var(--green-dark); margin-bottom:12px;">【心をつなぐ家族電話相談】</p>
@@ -2056,7 +2064,7 @@ main { min-height: 60vh; }
         <li><a href="https://www.shafukuniiza.or.jp/index.html" target="_blank" rel="noopener noreferrer">社会福祉法人にいざ</a></li>
         <li><a href="https://saikaren.amebaownd.com/" target="_blank" rel="noopener noreferrer">埼玉県精神障害者家族会連合会</a></li>
         <li><a href="https://www.niizashakyo.or.jp/" target="_blank" rel="noopener noreferrer">新座市社会福祉協議会</a></li>
-        <li><a href="https://www.city.niiza.lg.jp/soshiki/24/" target="_blank" rel="noopener noreferrer">新座市障害福祉課</a></li>
+        <li><a href="https://www.city.niiza.lg.jp/soshiki/24/" target="_blank" rel="noopener noreferrer">新座市 障がい者福祉課</a></li>
         <li>地域の医療機関・相談支援事業所　など</li>
       </ul>
     </div>
@@ -2192,14 +2200,6 @@ main { min-height: 60vh; }
             <td class="s-time" data-label="時間">13:00〜15:00</td>
             <td class="s-org" data-label="主催">やすらぎの会</td>
           </tr>
-          <tr class="row-event">
-            <td class="s-date" data-label="日付">11月8日</td>
-            <td class="s-day" data-label="曜日">日</td>
-            <td data-label="内容"><span class="ev-badge ev-event">地域交流</span>新座市ボランティアまつり</td>
-            <td class="s-venue" data-label="会場">新座市役所</td>
-            <td class="s-time" data-label="時間">9:00〜15:00</td>
-            <td class="s-org" data-label="主催">新座市</td>
-          </tr>
           <tr class="row-minnannetto">
             <td class="s-date" data-label="日付">11月20日</td>
             <td class="s-day" data-label="曜日">金</td>
@@ -2207,6 +2207,14 @@ main { min-height: 60vh; }
             <td class="s-venue" data-label="会場">ベネックス長崎ブリックホール（長崎県）</td>
             <td class="s-time" data-label="時間">終日</td>
             <td class="s-org" data-label="主催">みんなねっと</td>
+          </tr>
+          <tr class="row-event">
+            <td class="s-date" data-label="日付">11月29日</td>
+            <td class="s-day" data-label="曜日">日</td>
+            <td data-label="内容"><span class="ev-badge ev-event">地域交流</span>新座市ボランティアまつり</td>
+            <td class="s-venue" data-label="会場">新座市役所</td>
+            <td class="s-time" data-label="時間">9:30〜14:30</td>
+            <td class="s-org" data-label="主催">新座市</td>
           </tr>
           <tr class="row-teireikai">
             <td class="s-date" data-label="日付">12月13日</td>
@@ -2219,9 +2227,9 @@ main { min-height: 60vh; }
           <tr class="row-teireikai">
             <td class="s-date" data-label="日付">1月15日</td>
             <td class="s-day" data-label="曜日">金</td>
-            <td data-label="内容"><span class="ev-badge ev-teireikai">定例会</span>1月定例会</td>
-            <td class="s-venue" data-label="会場">中央公民館 視聴覚室</td>
-            <td class="s-time" data-label="時間">13:00〜15:00</td>
+            <td data-label="内容"><span class="ev-badge ev-teireikai">定例会</span>1月定例会（新年会）</td>
+            <td class="s-venue" data-label="会場">寿司割烹 堀天</td>
+            <td class="s-time" data-label="時間">11:00〜</td>
             <td class="s-org" data-label="主催">やすらぎの会</td>
           </tr>
           <tr class="row-teireikai">
@@ -2283,6 +2291,85 @@ main { min-height: 60vh; }
     <p class="section-subtitle">定例会・イベント・重要なご連絡などをお伝えします</p>
 
     <!-- ★ お知らせ追加はここに貼り付けるだけです ★ -->
+
+    <!-- 2026年12月21日：1月新年会・グループホーム見学のお知らせ -->
+    <div class="news-page-item" id="news-2027-01-shinnenkai">
+      <div class="news-header" onclick="toggleNews(this)">
+        <div>
+          <div class="meta">
+            <span class="date">2026年12月21日</span>
+            <span class="news-badge" style="background:var(--green-light); color:var(--green-dark); border-radius:4px; padding:1px 7px; font-size:0.75rem; font-weight:700;">お知らせ</span>
+          </div>
+          <h3>🎍 1月例会は新年会です／グループホームの見学もあります</h3>
+        </div>
+        <span class="news-toggle-icon">▲</span>
+      </div>
+      <div class="news-detail">
+        <div class="news-section">
+          <p>2027年1月15日（金）の1月例会は、勉強会をお休みして、新年会を行います。おいしい天ぷらをいただきながら、ゆっくりお話ししましょう。初めての方や、久しぶりの方も、どうぞお気軽にご参加ください。</p>
+        </div>
+
+        <div class="news-section">
+          <div class="news-section-head">■ ① 新年会</div>
+          <table style="width:100%; border-collapse:collapse; font-size:0.95rem; margin-top:8px;">
+            <tbody>
+              <tr style="border-bottom:1px solid var(--green-pale);">
+                <th style="text-align:left; padding:8px 12px 8px 0; color:var(--green-dark); font-weight:700; white-space:nowrap; width:7em;">日時</th>
+                <td style="padding:8px 0;">2027年1月15日（金）11時から</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--green-pale);">
+                <th style="text-align:left; padding:8px 12px 8px 0; color:var(--green-dark); font-weight:700; white-space:nowrap;">会場</th>
+                <td style="padding:8px 0;">寿司割烹 堀天（ほりてん）<br>
+                  <span style="font-size:0.88rem; color:var(--gray-text);">新座市堀ノ内1-11-11（駐車場あり）</span><br>
+                  <a href="https://www.google.com/maps/search/?api=1&query=寿司割烹%20堀天%20新座市堀ノ内1-11-11" target="_blank" rel="noopener noreferrer" style="font-size:0.88rem; color:var(--green-dark);">Googleマップで見る ↗</a></td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--green-pale);">
+                <th style="text-align:left; padding:8px 12px 8px 0; color:var(--green-dark); font-weight:700; white-space:nowrap;">会費</th>
+                <td style="padding:8px 0;">1,000円（例年どおり）</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--green-pale);">
+                <th style="text-align:left; padding:8px 12px 8px 0; color:var(--green-dark); font-weight:700; white-space:nowrap;">申込締切</th>
+                <td style="padding:8px 0;">2027年1月11日（月・祝）</td>
+              </tr>
+              <tr>
+                <th style="text-align:left; padding:8px 12px 8px 0; color:var(--green-dark); font-weight:700; white-space:nowrap;">申込先</th>
+                <td style="padding:8px 0;">やすらぎの会 上原<br>
+                  📞 <a href="tel:08060670600" style="color:inherit;">080-6067-0600</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="news-section">
+          <div class="news-section-head">■ ② グループホームの見学</div>
+          <p>新年会のあと、新座市石神のグループホーム「Serene（セリーン）」を見学します。11月・12月の勉強会で学んだことを、実際のホームで確かめる機会です。</p>
+          <table style="width:100%; border-collapse:collapse; font-size:0.95rem; margin-top:8px;">
+            <tbody>
+              <tr style="border-bottom:1px solid var(--green-pale);">
+                <th style="text-align:left; padding:8px 12px 8px 0; color:var(--green-dark); font-weight:700; white-space:nowrap; width:7em;">日時</th>
+                <td style="padding:8px 0;">2027年1月15日（金）15時30分から</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--green-pale);">
+                <th style="text-align:left; padding:8px 12px 8px 0; color:var(--green-dark); font-weight:700; white-space:nowrap;">見学先</th>
+                <td style="padding:8px 0;">Serene（セリーン）<br>
+                  <span style="font-size:0.88rem; color:var(--gray-text);">新座市石神3-16-35</span></td>
+              </tr>
+              <tr>
+                <th style="text-align:left; padding:8px 12px 8px 0; color:var(--green-dark); font-weight:700; white-space:nowrap;">移動</th>
+                <td style="padding:8px 0;">堀天から、上原と一之瀬さんの車で向かいます</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top:8px;">見学を希望される方は、新年会の中でうかがいます。</p>
+        </div>
+
+        <div class="news-detail-box">
+          🌿 新年会に参加される方は、人数を決めるため、<strong>1月11日（月・祝）までに</strong>上原（📞 <a href="tel:08060670600" style="color:inherit;">080-6067-0600</a>）へお電話ください。<br>
+          ※ 12月例会に参加された10名の方には、すでにうかがっていますので、ご連絡は不要です。<br>
+          🚗 お迎えが必要な方は、お電話の際にご相談ください。
+        </div>
+      </div>
+    </div>
 
     <!-- 2026年12月13日：12月定例会 グループホーム勉強会（続編） -->
     <div class="news-page-item" id="news-2026-12-teireikai">
@@ -3470,6 +3557,13 @@ function toggleMenu() {
 function toggleQA(questionEl) {
   var item = questionEl.closest('.qa-item');
   item.classList.toggle('open');
+}
+
+// お知らせページへ遷移し、指定のお知らせを開く
+function showNewsAndOpen(id) {
+  var item = document.getElementById(id);
+  if (item) item.classList.add('open');
+  showPageAndScroll('news', id);
 }
 
 // お知らせアコーディオン
