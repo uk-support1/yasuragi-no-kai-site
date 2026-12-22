@@ -971,6 +971,42 @@ main { min-height: 60vh; }
 }
 .contact-form .submit-btn:hover { background: var(--green-main); }
 .contact-form .submit-btn:disabled { background: #a0b8a0; cursor: not-allowed; }
+/* 送信前の確認画面 */
+.contact-confirm { display: none; scroll-margin-top: 100px; }
+.contact-confirm h3 {
+  font-family: var(--font-serif);
+  color: var(--green-dark);
+  margin-bottom: 8px;
+  outline: none;
+}
+.contact-confirm-lead { font-size: 0.92rem; margin-bottom: 16px; }
+.contact-confirm dl {
+  background: var(--green-pale);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+.contact-confirm dt { font-size: 0.88rem; font-weight: 700; color: var(--green-dark); }
+.contact-confirm dd {
+  margin: 2px 0 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.contact-confirm dd:last-child { margin-bottom: 0; }
+.contact-confirm .back-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: var(--white);
+  color: var(--green-dark);
+  border: 2px solid var(--green-main);
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 12px;
+}
 .contact-form-thanks {
   display: none;
   background: var(--green-light);
@@ -3049,7 +3085,7 @@ main { min-height: 60vh; }
     <div class="mt-36">
       <span class="method-label">📝 見学・入会のお問い合わせはこちら</span>
       <div class="contact-form-box">
-        <p class="contact-form-note">お名前、ご連絡先、お問い合わせ内容をご記入いただき、「送信する」を押してください。</p>
+        <p class="contact-form-note">お名前、ご連絡先、お問い合わせ内容をご記入いただき、「入力内容を確認する」を押してください。</p>
 
         <div class="contact-form-thanks" id="join-thanks" role="alert" aria-live="polite">
           ✅ お問い合わせありがとうございます。<br>
@@ -3082,7 +3118,7 @@ main { min-height: 60vh; }
             </label>
             <textarea id="join-message" name="message" required placeholder="ご質問・ご相談の内容をご記入ください"></textarea>
           </div>
-          <button type="submit" class="submit-btn">送信する</button>
+          <button type="submit" class="submit-btn">入力内容を確認する</button>
         </form>
       </div>
       <div class="contact-phone-box mt-20">
@@ -3122,7 +3158,7 @@ main { min-height: 60vh; }
     <div class="mb-28">
       <span class="method-label">📝 フォームで送る（おすすめ）</span>
       <div class="contact-form-box">
-        <p class="contact-form-note">お名前、ご連絡先、お問い合わせ内容をご記入いただき、「送信する」を押してください。</p>
+        <p class="contact-form-note">お名前、ご連絡先、お問い合わせ内容をご記入いただき、「入力内容を確認する」を押してください。</p>
 
         <!-- 送信完了メッセージ（送信後に表示） -->
         <div class="contact-form-thanks" id="contact-thanks" role="alert" aria-live="polite">
@@ -3179,7 +3215,7 @@ main { min-height: 60vh; }
             ></textarea>
           </div>
 
-          <button type="submit" class="submit-btn">送信する</button>
+          <button type="submit" class="submit-btn">入力内容を確認する</button>
         </form>
       </div>
     </div>
@@ -3866,6 +3902,78 @@ window._skipHashUpdate = false;
   if (pageId && document.getElementById('page-' + pageId)) {
     showPage(pageId);
   }
+})();
+
+// お問い合わせフォーム：入力 → 確認画面 → 送信
+(function() {
+  function setupConfirm(prefix) {
+    var form = document.getElementById(prefix + '-form');
+    if (!form) return;
+    var note = form.parentNode.querySelector('.contact-form-note');
+    var fields = [
+      ['お名前', prefix + '-name'],
+      ['ご連絡先', prefix + '-contact'],
+      ['お問い合わせ内容', prefix + '-message']
+    ];
+
+    var panel = document.createElement('div');
+    panel.className = 'contact-form contact-confirm';
+    panel.id = prefix + '-confirm';
+    panel.innerHTML =
+      '<h3 tabindex="-1">入力内容のご確認</h3>' +
+      '<p class="contact-confirm-lead">以下の内容で送信します。よろしければ「送信する」を押してください。</p>' +
+      '<dl></dl>' +
+      '<button type="button" class="submit-btn">送信する</button>' +
+      '<button type="button" class="back-btn">戻って直す</button>';
+    form.parentNode.insertBefore(panel, form.nextSibling);
+
+    var list = panel.querySelector('dl');
+    var sendBtn = panel.querySelector('.submit-btn');
+
+    function show(confirming) {
+      form.style.display = confirming ? 'none' : '';
+      if (note) note.style.display = confirming ? 'none' : '';
+      panel.style.display = confirming ? 'block' : 'none';
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      list.textContent = '';
+      fields.forEach(function(field) {
+        var dt = document.createElement('dt');
+        var dd = document.createElement('dd');
+        dt.textContent = field[0];
+        dd.textContent = document.getElementById(field[1]).value.trim();
+        list.appendChild(dt);
+        list.appendChild(dd);
+      });
+      show(true);
+      panel.scrollIntoView({ block: 'start' });
+      panel.querySelector('h3').focus({ preventScroll: true });
+    });
+
+    panel.querySelector('.back-btn').addEventListener('click', function() {
+      show(false);
+      var first = document.getElementById(fields[0][1]);
+      first.scrollIntoView({ block: 'center' });
+      first.focus({ preventScroll: true });
+    });
+
+    sendBtn.addEventListener('click', function() {
+      sendBtn.disabled = true;
+      sendBtn.textContent = '送信中…';
+      form.submit(); // これまでと同じ Formspree への送信
+    });
+
+    // 送信後にブラウザの「戻る」で戻ったとき、ボタンを元に戻す
+    window.addEventListener('pageshow', function() {
+      sendBtn.disabled = false;
+      sendBtn.textContent = '送信する';
+    });
+  }
+
+  setupConfirm('contact');
+  setupConfirm('join');
 })();
 
 // Formspree標準POST送信後の ?sent= パラメータでサンクスメッセージを表示
